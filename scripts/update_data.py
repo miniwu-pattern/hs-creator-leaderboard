@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Refresh data.json and videos.json from Euka (MCP over HTTP).
+"""Refresh data.json (the leaderboard) from Euka. videos.json holds hand-picked examples and is NOT refreshed here (MCP over HTTP).
 
 Needs one environment variable: EUKA_MCP_TOKEN (an Euka MCP access token).
 Never put the token in this file or in the repo; store it as a GitHub secret.
@@ -34,8 +34,6 @@ PRODUCT_CODES = {
     "1732457382613062655": "j",  # Shea Butter Bundle
     "1732129663279010815": "j",
 }
-TOP_OVERALL = 25      # videos kept per list regardless of product
-TOP_PER_PRODUCT = 8   # extra videos kept per product
 MIN_CREATORS = 50     # safety: refuse to overwrite data if far fewer come back
 
 
@@ -142,34 +140,6 @@ def build_creators(rows_30, rows_all):
     return out
 
 
-def fetch_videos(mcp, scope, language):
-    scope = dict(scope)
-    scope["filter"] = {"creatorLanguages": [language]}
-    res = mcp.call("search_videos", {"brandId": BRAND_ID, "scope": scope, "page": 1, "pageSize": 100})
-    return res["items"]
-
-
-def build_video_rows(items):
-    rows = []
-    for x in items:
-        perf = x["performance"]
-        g = perf.get("commerce", perf)
-        gmv = (g.get("attributedGmv") or {}).get("amount") or 0
-        if not gmv:
-            continue
-        pid = (x.get("product") or {}).get("id")
-        rows.append([x["creator"]["handle"], x["videoId"], (x.get("postedAt") or "")[:10],
-                     round(gmv, 2), g.get("itemsSold") or 0, perf.get("views") or 0,
-                     round(x.get("durationSeconds") or 0), PRODUCT_CODES.get(pid, "")])
-    rows.sort(key=lambda r: -r[3])
-    seen, kept = collections.Counter(), []
-    for i, r in enumerate(rows):
-        seen[r[7]] += 1
-        if i < TOP_OVERALL or seen[r[7]] <= TOP_PER_PRODUCT:
-            kept.append(r)
-    return kept
-
-
 def main():
     token = os.environ.get("EUKA_MCP_TOKEN", "").strip()
     if not token:
@@ -183,18 +153,9 @@ def main():
     if len(creators) < MIN_CREATORS:
         sys.exit("Only %d creators came back; keeping the existing data." % len(creators))
     data = {"asof": today.isoformat(), "from30": start.isoformat(), "brand": BRAND_NAME, "creators": creators}
-
-    windows = {"m": {"kind": "commerceWindow", "dateRange": {"startDate": window[0], "endDate": window[1]}},
-               "a": {"kind": "lifetime"}}
-    videos = {p: {l: build_video_rows(fetch_videos(mcp, windows[p], l)) for l in ("en", "es")} for p in windows}
-    if not all(videos[p][l] for p in videos for l in videos[p]):
-        sys.exit("A video list came back empty; keeping the existing data.")
-
     with open(os.path.join(ROOT, "data.json"), "w") as f:
         json.dump(data, f, separators=(",", ":"), ensure_ascii=False)
-    with open(os.path.join(ROOT, "videos.json"), "w") as f:
-        json.dump(videos, f, separators=(",", ":"), ensure_ascii=False)
-    print("OK: %d creators; videos %s" % (len(creators), {p: {l: len(v) for l, v in d.items()} for p, d in videos.items()}))
+    print("OK: %d creators (videos.json is hand-picked and not touched)" % len(creators))
 
 
 if __name__ == "__main__":

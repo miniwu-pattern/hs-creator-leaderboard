@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Creator Brief · Head &amp; Shoulders</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#1b2540;background:#f4f7fc}
+.w{max-width:680px;margin:0 auto;background:#fff;min-height:100vh;box-shadow:0 0 30px rgba(10,30,80,.08)}
+.bar{display:flex;align-items:center;gap:10px;padding:12px 18px;background:#fff;border-bottom:1px solid #e5eaf3;position:sticky;top:0;z-index:5}
+.bar a{color:#0052A8;text-decoration:none;font-weight:700;font-size:15px}
+.bar img{height:26px;margin-left:auto;display:block}
+.hero{background:linear-gradient(135deg,#2158b8,#0b2a6b);color:#fff;padding:26px 20px 38px}
+.pill{display:inline-block;border:1px solid rgba(255,255,255,.55);border-radius:99px;padding:5px 13px;font-size:11px;font-weight:800;letter-spacing:.12em}
+.brand{margin:16px 0 4px;font-size:12px;font-weight:800;letter-spacing:.16em;opacity:.8}
+h1{margin:0 0 10px;font-size:34px;line-height:1.05;text-transform:uppercase;letter-spacing:-.01em}
+.sub{margin:0;font-size:16px;opacity:.93}
+.prod{display:block;width:100%;height:auto}
+.band{background:#0e1f47;color:#fff;text-align:center;padding:22px 16px}
+.band h2{margin:0 0 12px;font-size:19px;text-transform:uppercase}
+.tags{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.tags span{border:1px solid rgba(255,255,255,.5);border-radius:99px;padding:6px 13px;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.sec{padding:0 18px}
+.pri{margin:22px 18px 0;background:#fef3d9;border:1px solid #efd9a2;border-left:5px solid #cf9423;border-radius:12px;padding:16px}
+.pri .pl{display:inline-block;background:#cf9423;color:#fff;border-radius:99px;padding:4px 12px;font-size:11px;font-weight:800;letter-spacing:.1em}
+.pri h3{margin:10px 0 8px;color:#6b4306;font-size:21px}
+.pri p{margin:6px 0;font-size:15px}
+.pri b.k{font-size:11px;letter-spacing:.08em;color:#8a5a0a;text-transform:uppercase;display:block}
+.h{margin:30px 0 12px;color:#0b3d91;font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;display:flex;align-items:center;gap:10px}
+.h:after{content:"";flex:1;height:1px;background:#e1e7f2}
+.ksp{padding:12px 0;border-bottom:1px solid #eef1f7}
+.ksp:last-child{border:0}
+.ksp b{display:block;font-size:17px}
+.ksp span{color:#586079;font-size:15px}
+.step{font-size:11px;font-weight:800;color:#0b3d91;letter-spacing:.1em;margin-bottom:2px}
+.ksp ul{margin:6px 0 0;padding-left:20px;color:#586079;font-size:15px}
+ul.ob{margin:0;padding-left:20px;color:#434b63}
+ul.ob li{margin:9px 0}
+.note{color:#6d7590;font-style:italic;font-size:14px;margin:-4px 0 12px}
+.hook{display:flex;gap:12px;background:#f5f7fb;border-radius:14px;padding:14px;margin:10px 0}
+.hook i{flex:none;width:28px;height:28px;border-radius:50%;background:#0e1f47;color:#fff;font-style:normal;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
+.hook p{margin:0;font-size:15px;color:#586079}
+.hook p b{color:#1b2540}
+.fn{text-align:center;color:#8a91a8;font-style:italic;font-size:13px;margin:22px 0 0}
+.foot{margin-top:28px;background:#0e1f47;color:#fff;text-align:center;padding:26px 16px}
+.foot b{display:block;font-size:20px}
+.foot span{font-size:11px;letter-spacing:.14em;opacity:.65;font-weight:700}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:14px 18px 4px;-webkit-overflow-scrolling:touch}
+.tabs a{flex:none;border:1px solid #cfd8ea;color:#0b3d91;border-radius:99px;padding:7px 13px;font-size:13px;font-weight:700;text-decoration:none;background:#fff}
+.tabs a.on{background:#0052A8;border-color:#0052A8;color:#fff}
+</style></head><body>
+<div class="w">
+<div class="bar"><a href="./#briefs">← Back</a></div>
+<div class="tabs" id="tabs"></div>
+<div id="app"></div>
+</div>
+<script>
+const B={
+scalp:{n:"Scalp Care Plus",img:"briefs/scalp.jpg",sub:"Healthy-looking hair starts with scalp care. A complete 3-step routine — Scalp Purify Pre-Shampoo, Scalp Purify Shampoo & Scalp Restore Conditioner — that removes oil, buildup and flakes while supporting your scalp's moisture barrier.",
+band:"Purify + Hydrate. Balances the scalp barrier.",tags:["TikTok Shop exclusive","HydraSC+ Complex","Clinically proven"],
+ksh:"Key selling points · The 3-step routine",
+steps:[["Step 1","Scalp Purify Pre-Shampoo",["Instantly loosens oil, buildup & flakes","Penetrates 8 layers deep","48-hour scalp moisture + dandruff protection"]],
+["Step 2","Scalp Purify Shampoo",["Instantly removes oil, buildup & flakes","Provides up to 7x more volume*","72-hour dandruff + scalp barrier protection","Boosts shine, volume & fullness"]],
+["Step 3","Scalp Restore Conditioner",["Moisturizes, nourishes & smooths","Provides intense hydration","48-hour anti-dandruff protection","24-hour shine + a silky finish"]]],
+ob:["Powered by <b>HydraSC+ Complex</b> with anti-dandruff and antioxidant ingredients","Salicylic acid, pyrithione zinc & bio-ceramides in one complete routine","Removes oil, buildup & flakes while supporting the scalp's moisture barrier","Leaves hair soft, smooth & shiny","Color safe","Dermatologist tested & clinically proven"],
+hn:"Angles to bring the regimen to life — use as-is or make them your own.",
+hooks:[["“TikTok Shop exclusive!”","unbox the full 3-piece set you can only get here and give your first impression of each step."],["“My 3-step scalp reset”","walk through the routine in order: pre-shampoo, shampoo, conditioner. Show the applicator tip working the pre-shampoo right onto the scalp."],["“Skincare, but for your scalp”","frame it like a skincare routine: clarify, cleanse, restore. Call out the salicylic acid and bio-ceramides the way you would on a face serum."],["The buildup detox.","after a week of dry shampoo and styling product, show how the pre-shampoo loosens buildup and how clean your roots feel after the wash."],["The volume check.","show your roots before and after styling to bring the up to 7x more volume* to life."],["The shine test.","finish with the Scalp Restore Conditioner and show off soft, silky, shiny hair in natural light."]],
+fn:"*vs. unwashed hair."},
+clinical:{n:"Clinical Strength",sub:"Powered by 1% selenium sulfide, this formula starts working 2X faster to fight the main cause of dandruff — relieving stubborn dandruff and removing oil, gently enough for every wash.*",
+band:"2X faster relief",tags:["1% selenium sulfide","Safe every wash","vs. prescription strength"],
+pri:["1 bottle of Clinical Strength Advanced Oil Control Shampoo","Clinical Strength 3-Pack","3 bottles of Advanced Oil Control Shampoo","This is the SKU the brand is actively backing with paid media this cycle. Even though you're filming with a single bottle, always mention and talk about the 3-pack in your caption and CTA so your post lines up with what's being amplified and tracked."],
+ksp:[["Advanced Oil Control","Relieves stubborn dandruff and removes oil, in one step."],["2X Faster","Starts working twice as fast on the main cause of dandruff."],["Better Than Prescription Strength Shampoo","Provides better dandruff protection than prescription dandruff shampoo at half the price."]],
+ob:["<b>Gentle on scalp:</b> safe to use every wash, breaks the cycle of stubborn dandruff","<b>1% Selenium Sulfide:</b> the clinically proven active ingredient","<b>New scent:</b> reformulated to actually enjoy, wash after wash"],
+hn:"A guide, not a script — feel free to make it your own. Keep it natural and true to your style, not “ad-sy.”",
+hooks:[["Dark-shirt flake check.","Film a “before” wash with an old dandruff shampoo vs. an “after” a few washes with Clinical Strength, counting flakes on a black tee."],["The massage-in moment.","A slow, satisfying beat of lathering and massaging it into the scalp before the rinse."],["The slickback test.","Use the product after keeping your hair in a slickback, or after styling with a lot of product on your scalp, and show how clean and build-up free your scalp is."],["“Wait, dandruff shampoo doesn't usually make my hair look good.”","First impression from someone who quit anti-dandruff shampoo before because it didn't make their hair look good."],["Same-day scalp check.","Hours after washing, run fingers through the roots on camera — no oil, no flakes, still fresh."],["“You don't need to alternate this with a regular shampoo.”","Bust the old habit — show it being used as the only product you need, no swapping required."],["The #1 dermatologist-recommended brand","has a formula that's stronger than what you can buy at a pharmacy."],["“POV: you finally found the one bottle for oily roots, dandruff, AND your hair.”","Relatable problem/solution hook for the oil-plus-flakes audience."]],
+bonus:["From the broader #HighStakesNoFlakes campaign thought-starters",[["Itch Is the First Sign","Did you know an itch on your scalp is typically the first sign of dandruff — even before flakes appear? With New HydraZinc, you can stay protected even on non-wash days."],["No Flake Mates","Dandruff isn't something people talk about openly. Share the trusted “no flake mate” you swap tips with — perhaps even about how you overcame dandruff together."],["#1 Dermatologist Recommended","Did your doctor or dermatologist recommend Head & Shoulders? We're the #1 recommended brand — a chance to speak authentically about how you found it."]]],
+fn:""},
+nfl:{n:"NFL Bundle",sub:"Fights the root cause of dandruff, not just the symptoms. Get the limited-edition collection today.",
+band:"Limited Edition Collection",tags:["Cooling Rush","Double Coverage","Hydrated Scalp"],
+pri:["2 bottles (1 Cooling Rush + 1 Double Coverage)","NFL Bundle 4-Pack","2 Cooling Rush + 2 Double Coverage limited-edition bottles","This bundle is the centerpiece of this cycle's paid media push. Even though you're filming with one of each bottle, always mention and talk about the full 2+2 bundle in your caption and CTA so your post lines up with what's being amplified and tracked."],
+ksp:[["Limited Edition Collection","Cooling Rush & Double Coverage are limited edition bottles that won't be here for long — get them while they last!"],["Hydrated Scalp","Locks in scalp hydration and fights itch + dryness associated with dandruff."]],
+ob:["Cleanses & nourishes scalp","<b>Invigorating scents:</b> Cooling Rush — notes of peppermint, tea tree oil & sandalwood; Double Coverage — fresh cut greens, fresh fruit, bergamot"],
+hn:"A guide, not a script — feel free to make it your own. Keep it natural and true to your style, not “ad-sy.”",
+hooks:[["“NFL fans, look what I found on TikTok Shop!”","Showcase both bottles and react to the player collab."],["“Football fans are going to want this before it's gone.”","Drive limited-edition urgency."],["“The shower MVP bundle.”","Position Double Coverage + Cooling Rush as the ultimate game-day prep routine."],["“The first thing I noticed? That cooling feeling. The second thing I noticed? No flakes and hydrated hair.”","Focus on each product and the experience behind it."],["“The shower routine for football season.”","I don't have time for dandruff to distract me while I watch my favorite teams play."]],fn:""},
+glacier:{n:"Glacier Mint",sub:"Tired of your scalp feeling like it's on fire? Introducing Glacier Mint: an icy-cool rush and itch relief for flake-free hair.",
+band:"Up to 100% dandruff protection*",tags:["Instant cooling","Itch relief","New fragrance"],
+pri:["1 bottle of Glacier Mint Anti-Dandruff Shampoo","Glacier Mint 4-Pack","4 bottles of Glacier Mint Anti-Dandruff Shampoo","This is the SKU the brand is actively backing with paid media this cycle. Even though you're filming with a single bottle, always mention and talk about the 4-pack in your caption and CTA so your post lines up with what's being amplified and tracked."],
+ksp:[["Instant Cooling Relief","Infused with menthol and mint to give you that extra refreshing sensation and instant cooling relief."],["Stop the Itch","Created to provide relief for itch associated with dandruff."]],
+ob:["Clinically proven up to 100% dandruff protection* (*visible flakes; with regular use)","<b>New signature formula & fragrance:</b> rich notes of cooling mint for a lasting fresh scent","Improves hair health","Healthy hair starts from a healthy scalp"],
+hn:"A guide, not a script — feel free to make it your own. Keep it natural and true to your style, not “ad-sy.”",
+hooks:[["“I wish you could feel this through the screen.”","Capture the moment the Glacier Mint cooling sensation kicks in during the wash, with an authentic reaction and close-up lather shots."],["The post-workout reset.","Come straight from a sweaty workout into the shower, showing how Glacier Mint instantly refreshes your scalp."],["“If your scalp is secretly driving you crazy, watch this!”","Call out the itchiness many people deal with but rarely talk about."],["“Can we talk about how satisfying this feels on an itchy scalp?”","Creator reaction while talking about the sensory feeling."],["“This feels like an iced coffee for my scalp!”","Compare the energizing feeling of your morning coffee and your Glacier Mint shower routine."]],fn:""},
+apple:{n:"Green Apple",sub:"Works 7 surface layers deep to stop dandruff at its source, with up to 100% dandruff protection and a long-lasting green apple scent.*",
+band:"Up to 100% dandruff protection*",tags:["7 layers deep","Paraben-free","America's #1 brand"],
+pri:["1 bottle of Green Apple Shampoo","Green Apple 3-Pack","3 bottles of Green Apple Shampoo","This is the SKU the brand is actively backing with paid media this cycle. Even though you're filming with a single bottle, always mention and talk about the 3-pack in your caption and CTA so your post lines up with what's being amplified and tracked."],
+ksp:[["24/7 Dandruff Protection","Powerful, long-lasting dandruff protection, even on non-wash days."],["Green Apple Scent","Long-lasting, fresh, and instantly recognizable & nostalgic."]],
+ob:["<b>Clinically Proven:</b> up to 100% dandruff protection, 7 layers deep — helps stop dandruff at its source and maintains healthy hair","<b>Trusted:</b> Head & Shoulders is America's #1 dandruff shampoo brand","<b>Paraben-Free:</b> a clean-formulation differentiator"],
+hn:"A guide, not a script — feel free to make it your own. Keep it natural and true to your style, not “ad-sy.”",
+hooks:[["“Why does this smell exactly like my childhood?”","Capture a first-sniff reaction to the Green Apple scent and share the nostalgic memory it instantly brings back."],["“The best part of wash day?”","Showcase the scent experience from opening the bottle through styling your finished look."],["The non-wash day scalp check.","Film on day two or three after washing and show a scalp that still looks flake-free and fresh."],["“Can we talk about how it's working even on my off days?”","Walk through your routine on a non-wash day and show how your scalp still looks and feels protected."],["“#1 dermatologist-recommended, and it smells like this?”","Surprise/trust hook combo."],["“Wash-day results are easy. Day-two results are impressive!”","Compare your scalp immediately after washing versus the following day."]],fn:""},
+sofresh:{n:"So Fresh, So Cool Bundle",img:"briefs/sofresh.jpg",sub:"Three ways to stay fresh — Green Apple, Classic Clean, and Hutch's Cooling Rush. A TikTok Shop exclusive bundle.",
+band:"Up to 100% dandruff protection*",tags:["TikTok Shop exclusive","3 signature scents","38% bundle value†"],
+ksp:[["Three Scents, One Trusted Clean","Crisp Green Apple, confident Classic Clean, and an icy Cooling Rush — match your shampoo to your mood."],["High Stakes, No Flakes","Big day, big night, big moment — every formula fights dandruff at the source so flakes never crash it."],["Long-Lasting Freshness","With regular use: lasting protection against flakes, itch, oil, and dryness — no matter the bottle."]],
+ob:["Fights dandruff with every wash","Stops visible flakes before they appear","Relieves itch associated with dandruff*","Helps control excess oil for all-day freshness","Cleanses hair while supporting scalp health","See fewer visible flakes after 3 weeks of regular use*"],
+hn:"Angles to bring the bundle to life — use as-is or make them your own.",
+hooks:[["“TikTok Shop exclusive!”","unbox the bundle you can only get here and rank all three scents."],["“Match your shampoo to your mood”","crisp, clean, or cool: pick a bottle for each day of the week."],["“#1 Dermatologist Recommended”","talk to the trust behind America's #1 dandruff shampoo brand.**"],["“High stakes, no flakes”","film your big-moment prep (date, interview, etc) and show the confident, flake-free payoff.*"]],
+fn:"*Itch associated with dandruff; visible flakes, with regular use. **Based on volume of sales. †Bundle value vs. buying singles individually."}
+};
+const order=["scalp","clinical","nfl","glacier","apple","sofresh"];
+const id=(location.hash||location.search.replace("?p=","#")).replace("#","").replace("?p=","");
+const k=B[id]?id:"scalp";const b=B[k];
+document.title=b.n+" · Creator Brief";
+document.getElementById("tabs").innerHTML=order.map(o=>`<a href="#${o}" class="${o===k?"on":""}">${B[o].n}</a>`).join("");
+let h=`<div class="hero"><span class="pill">CREATOR PRODUCT BRIEF</span><div class="brand">HEAD &amp; SHOULDERS</div><h1>${b.n}</h1><p class="sub">${b.sub}</p></div>`;
+if(b.img)h+=`<img class="prod" src="${b.img}" alt="${b.n}">`;
+h+=`<div class="band"><h2>${b.band}</h2><div class="tags">${b.tags.map(t=>`<span>${t}</span>`).join("")}</div></div>`;
+if(b.pri)h+=`<div class="pri"><span class="pl">🎁 CREATOR PRIORITY</span><h3>Talk Up the Bundle</h3><p><b class="k">You'll film with</b>${b.pri[0]}</p><p><b class="k">Always mention</b><b>${b.pri[1]}</b> — ${b.pri[2]}</p><p>${b.pri[3]}</p></div>`;
+h+=`<div class="sec"><div class="h">${b.ksh||"Key selling points"}</div>`;
+if(b.steps)h+=b.steps.map(s=>`<div class="ksp"><div class="step">${s[0].toUpperCase()}</div><b>${s[1]}</b><ul>${s[2].map(x=>`<li>${x}</li>`).join("")}</ul></div>`).join("");
+else h+=b.ksp.map(s=>`<div class="ksp"><b>${s[0]}</b><span>${s[1]}</span></div>`).join("");
+h+=`<div class="h">Other benefits</div><ul class="ob">${b.ob.map(x=>`<li>${x}</li>`).join("")}</ul>`;
+h+=`<div class="h">Hooks &amp; content ideas</div><p class="note">${b.hn}</p>`;
+const hk=(a,o)=>a.map((x,i)=>`<div class="hook"><i>${o?"+":i+1}</i><p><b>${x[0]}</b> ${x[1]}</p></div>`).join("");
+h+=hk(b.hooks);
+if(b.bonus)h+=`<div class="h">Bonus hook inspiration</div><p class="note">${b.bonus[0]}</p>`+hk(b.bonus[1],1);
+if(b.fn)h+=`<p class="fn">${b.fn}</p>`;
+h+=`</div><div class="foot"><b>#HighStakesNoFlakes</b><span>HEAD &amp; SHOULDERS · CREATOR BRIEF</span></div>`;
+document.getElementById("app").innerHTML=h;
+window.addEventListener("hashchange",()=>location.reload());
+</script></body></html>

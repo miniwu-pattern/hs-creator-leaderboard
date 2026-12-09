@@ -54,6 +54,9 @@ section{padding-top:44px;scroll-margin-top:10px}
 .nm{font-weight:700;word-break:break-all}.lg{display:inline-block;font-size:.6rem;font-weight:800;letter-spacing:.08em;padding:2px 7px;margin-left:6px;vertical-align:middle;background:var(--c);color:#fff}
 .gm{font-family:Poppins,sans-serif;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}.gm small{display:block;font-family:Inter,sans-serif;font-size:.62rem;color:var(--mu);font-weight:600}
 .bv{grid-column:2/4;height:7px;background:var(--sunk)}.bv i{display:block;height:100%;background:var(--c)}
+a.nm{color:inherit;text-decoration:none;font-weight:700}a.nm:hover{color:var(--accentt);text-decoration:underline}
+.logos{display:flex;align-items:center;gap:10px}.top .logos{margin-left:0;text-align:left;gap:14px}.logos img{height:34px;width:auto;max-width:150px;object-fit:contain;display:block}
+.hero .logos{margin:0 0 18px}.hero .logos img{height:44px;max-width:170px}
 .more{width:100%;font:inherit;font-weight:700;border:2px dashed var(--ink);background:transparent;color:var(--ink);padding:12px;cursor:pointer;margin-top:6px;border-radius:0}
 .fine{font-size:.78rem;color:var(--mu);margin-top:12px}
 .notes{background:var(--surface);border:1px solid var(--line);padding:18px 22px;margin-top:16px}.notes li{margin:6px 0 6px 18px;font-size:.88rem}
@@ -84,7 +87,7 @@ footer{margin-top:56px;background:linear-gradient(135deg,#041a49,#0a4bc2);color:
 </head>
 <body>
 <div class="bar2"><i style="background:#041a49"></i><i style="background:#0a4fc4"></i><i style="background:#2f8cf5"></i><i style="background:#7cc4ff"></i><i style="background:#dff0ff"></i></div>
-<header class="top"><div class="wrap"><b>Head &amp; Shoulders</b><span>TikTok Shop · Creator Leaderboard</span></div></header>
+<header class="top"><div class="wrap"><span class="logos"><img src="logos/pg.webp" alt="P&amp;G" onerror="this.remove()"><img src="logos/hs-white.svg" alt="Head &amp; Shoulders" onerror="this.remove()"><img src="logos/haifeisi.png" alt="海飞丝" onerror="this.remove()"></span><span>TikTok Shop · Creator Leaderboard</span></div></header>
 <div class="wrap">
  <div class="hero">
   <div class="kick">Affiliate creators · English &amp; Español</div>
@@ -150,14 +153,14 @@ function rank(key){const L=C.filter(c=>c[key]>0).sort((a,b)=>b[key]-a[key]||a.h.
 const R={m:rank("m"),a:rank("a")};
 const tot={m:R.m.length,a:R.a.length};
 const totL=(k,l)=>R[k].filter(c=>c.l===l).length;
-let per="m",lng="all",show=25;
+let per="m",lng="all",show=10;
 $("asof").textContent=fd(D.asof);$("snap").textContent=fd(D.asof);
 $("tsub").textContent="The top 5 English-speaking and Spanish-speaking creators by GMV for Head & Shoulders.";
 const sum=(k,l)=>R[k].filter(c=>!l||c.l===l).reduce((a,c)=>a+c[k],0);
 $("stats").innerHTML=[["Creators with sales (30d)",tot.m.toLocaleString(),"var(--accent)"],["Total GMV (30d)",money(sum("m")),"var(--en)"],["English GMV (30d)",money(sum("m","en")),"var(--en)"],["Español GMV (30d)",money(sum("m","es")),"var(--es)"]].map(([l,v,c])=>`<div class="st" style="--c:${c}"><b>${v}</b><span>${l}</span></div>`).join("");
 function pods(){
   const K=per;const col=l=>{const t=R[K].filter(c=>c.l===l).slice(0,5);
-    return`<div class="pc" style="--c:${LNG[l].c}"><h3>${LNG[l].n}<small>${totL(K,l)} ranked</small></h3>${t.map((c,i)=>`<div class="pr"><div class="md" style="--m:${["var(--gold)","var(--silver)","var(--bronze)","var(--sunk)","var(--sunk)"][i]}">${i+1}</div><b>@${esc(c.h)}</b><div class="g">${money(c[K])}</div></div>`).join("")||'<p class="fine">No sales yet.</p>'}</div>`};
+    return`<div class="pc" style="--c:${LNG[l].c}"><h3>${LNG[l].n}<small>${totL(K,l)} ranked</small></h3>${t.map((c,i)=>`<div class="pr"><div class="md" style="--m:${["var(--gold)","var(--silver)","var(--bronze)","var(--sunk)","var(--sunk)"][i]}">${i+1}</div><b><a class="nm" href="https://www.tiktok.com/@${encodeURIComponent(c.h)}" target="_blank" rel="noopener">@${esc(c.h)}</a></b><div class="g">${money(c[K])}</div></div>`).join("")||'<p class="fine">No sales yet.</p>'}</div>`};
   $("pods").innerHTML=col("en")+col("es")}
 function list(){
   const K=per,q=$("s").value.trim().toLowerCase().replace(/^@/,"");
@@ -166,7 +169,7 @@ function list(){
   if(q)L=L.filter(c=>c.h.toLowerCase().includes(q));
   const mx=(R[K].filter(c=>lng==="all"||c.l===lng)[0]||{})[K]||1;
   const me=window._me;
-  $("list").innerHTML=L.slice(0,show).map(c=>`<div class="row ${rk(c)<=3?"t3":""} ${me&&me.h===c.h?"hl":""}" style="--c:${LNG[c.l].c}"><div class="rk">${rk(c)}</div><div><span class="nm">@${esc(c.h)}</span><span class="lg">${LNG[c.l].n.toUpperCase()}</span></div><div class="gm">${money(c[K])}<small>${K==="m"?"last 30 days":"all time"}</small></div><div class="bv"><i style="width:${Math.max(1.5,c[K]/mx*100)}%"></i></div></div>`).join("")||'<p class="fine">No creators match.</p>';
+  $("list").innerHTML=L.slice(0,show).map(c=>`<div class="row ${rk(c)<=3?"t3":""} ${me&&me.h===c.h?"hl":""}" style="--c:${LNG[c.l].c}"><div class="rk">${rk(c)}</div><div><a class="nm" href="https://www.tiktok.com/@${encodeURIComponent(c.h)}" target="_blank" rel="noopener">@${esc(c.h)}</a><span class="lg">${LNG[c.l].n.toUpperCase()}</span></div><div class="gm">${money(c[K])}<small>${K==="m"?"last 30 days":"all time"}</small></div><div class="bv"><i style="width:${Math.max(1.5,c[K]/mx*100)}%"></i></div></div>`).join("")||'<p class="fine">No creators match.</p>';
   $("more").style.display=L.length>show?"block":"none";$("more").textContent=`Show more (${L.length-show} remaining)`}
 function check(){
   const raw=$("q").value.trim().replace(/^@/,"").toLowerCase();window._me=null;
@@ -185,9 +188,9 @@ function check(){
   $("s").value="";list()}
 $("f").addEventListener("submit",e=>{e.preventDefault();check()});
 $("clr").onclick=()=>{$("q").value="";check()};
-$("per").onclick=e=>{const b=e.target.closest("button");if(!b)return;per=b.dataset.p;show=25;[...$("per").children].forEach(x=>x.classList.toggle("on",x===b));pods();list()};
-$("lng").onclick=e=>{const b=e.target.closest("button");if(!b)return;lng=b.dataset.l;show=25;[...$("lng").children].forEach(x=>x.classList.toggle("on",x===b));list()};
-$("s").addEventListener("input",()=>{show=25;list()});$("more").onclick=()=>{show+=25;list()};
+$("per").onclick=e=>{const b=e.target.closest("button");if(!b)return;per=b.dataset.p;show=10;[...$("per").children].forEach(x=>x.classList.toggle("on",x===b));pods();list()};
+$("lng").onclick=e=>{const b=e.target.closest("button");if(!b)return;lng=b.dataset.l;show=10;[...$("lng").children].forEach(x=>x.classList.toggle("on",x===b));list()};
+$("s").addEventListener("input",()=>{show=10;list()});$("more").onclick=()=>{show+=15;list()};
 pods();list();
 const VD=JSON.parse($("vdata").textContent),PN={a:"2-in-1 Classic Clean Bundle",b:"NFL Limited Edition",c:"Glacier Mint",d:"Classic Clean 3-Pack",e:"Clinical Strength Oil Control",f:"Clinical Strength Shampoo",g:"Bare Soothing Hydration",h:"Green Apple",i:"So Fresh, So Cool Bundle",j:"Shea Butter Bundle"};
 let vprod="all";

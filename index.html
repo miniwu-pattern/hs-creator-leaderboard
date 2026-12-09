@@ -43,11 +43,11 @@ section{padding-top:44px;scroll-margin-top:10px}
 .ctl{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;align-items:center}
 .seg{display:flex;border:2px solid var(--ink)}.seg button{font:inherit;font-weight:700;font-size:.84rem;padding:9px 16px;border:0;background:transparent;color:var(--ink);cursor:pointer}.seg button.on{background:var(--ink);color:var(--bg)}
 /* podium */
-.pods{display:grid;grid-template-columns:1fr;max-width:640px;gap:14px;margin-top:18px}@media(max-width:760px){.pods{grid-template-columns:1fr}}
+.pods{display:grid;grid-template-columns:1fr;gap:14px;margin-top:18px}@media(max-width:760px){.pods{grid-template-columns:1fr}}
 .pc{background:var(--surface);border:1px solid var(--line);border-top:6px solid var(--c);padding:18px 18px 10px}.pc h3{font-size:1.1rem;display:flex;justify-content:space-between;gap:8px}.pc h3 small{font-family:Inter,sans-serif;font-size:.72rem;color:var(--mu);font-weight:600}
 .pr{display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.pr:last-child{border:0}
 .md{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-family:Poppins,sans-serif;font-weight:800;color:#1a1200;background:var(--m)}.pr:nth-child(n+5) .md{color:var(--ink)}
-.pr .tp{grid-column:2/4;font-size:.8rem;color:var(--mu);margin-top:-4px}.pr .tp b{color:var(--ink,#0a2352);font-weight:700;word-break:normal}.pr b{word-break:break-all}.pr .g{font-family:Poppins,sans-serif;font-weight:700;font-variant-numeric:tabular-nums}
+.pg{display:grid;grid-template-columns:1fr 1fr;gap:0 36px}@media(max-width:760px){.pg{grid-template-columns:1fr}}.pcol .pr:last-child{border:0}.pr .tp{grid-column:2/4;font-size:.8rem;color:var(--mu);margin-top:-4px}.pr .tp b{color:var(--ink,#0a2352);font-weight:700;word-break:normal}.pr b{word-break:break-all}.pr .g{font-family:Poppins,sans-serif;font-weight:700;font-variant-numeric:tabular-nums}
 /* list */
 .tools{display:flex;gap:10px;margin:24px 0 10px;flex-wrap:wrap}.tools input{flex:1;min-width:220px;font:inherit;padding:12px 14px;border:2px solid var(--ink);background:var(--surface);color:var(--ink);border-radius:0;outline:none}.tools input:focus{border-color:var(--accent)}
 .row{display:grid;grid-template-columns:52px 1fr auto;gap:10px;align-items:center;background:var(--surface);border:1px solid var(--line);margin-bottom:5px;padding:11px 14px}.row.hl{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
@@ -156,13 +156,13 @@ const tot={m:R.m.length,a:R.a.length};
 const totL=(k,l)=>R[k].filter(c=>c.l===l).length;
 let per="m",lng="all",show=10;
 $("asof").textContent=fd(D.asof);$("snap").textContent=fd(D.asof);
-$("tsub").textContent="The top 5 creators by GMV for Head & Shoulders, with the product each one sells best.";
+$("tsub").textContent="The top 6 creators by GMV for Head & Shoulders, with the product each one sells best.";
 const sum=(k,l)=>R[k].filter(c=>!l||c.l===l).reduce((a,c)=>a+c[k],0);
 $("stats").innerHTML=[["Creators with sales (30d)",tot.m.toLocaleString(),"var(--accent)"],["Total GMV (30d)",money(sum("m")),"var(--en)"],["English GMV (30d)",money(sum("m","en")),"var(--en)"],["Español GMV (30d)",money(sum("m","es")),"var(--es)"]].map(([l,v,c])=>`<div class="st" style="--c:${c}"><b>${v}</b><span>${l}</span></div>`).join("");
 const tpl=(c,i)=>{const p=c.p&&c.p[i];return p?`Top product: <b>${esc(p[0])}</b> · ${money(p[1])}`:""};
 function pods(){
-  const K=per,ki=K==="m"?0:1,t=R[K].slice(0,5);
-  $("pods").innerHTML=`<div class="pc" style="--c:var(--accent)"><h3>Top 5 creators<small>${R[K].length} ranked</small></h3>${t.map((c,i)=>`<div class="pr"><div class="md" style="--m:${["var(--gold)","var(--silver)","var(--bronze)","var(--sunk)","var(--sunk)"][i]}">${i+1}</div><b><a class="nm" href="https://www.tiktok.com/@${encodeURIComponent(c.h)}" target="_blank" rel="noopener">@${esc(c.h)}</a></b><div class="g">${money(c[K])}</div>${tpl(c,ki)?`<div class="tp">${tpl(c,ki)}</div>`:""}</div>`).join("")||'<p class="fine">No sales yet.</p>'}</div>`}
+  const K=per,ki=K==="m"?0:1,t=R[K].slice(0,6);
+  $("pods").innerHTML=`<div class="pc" style="--c:var(--accent)"><h3>Top 6 creators<small>${R[K].length} ranked</small></h3><div class="pg">${[t.slice(0,3),t.slice(3,6)].map((col,ci)=>`<div class="pcol">${col.map((c,i)=>`<div class="pr"><div class="md" style="--m:${["var(--gold)","var(--silver)","var(--bronze)","var(--sunk)","var(--sunk)","var(--sunk)"][ci*3+i]}">${ci*3+i+1}</div><b><a class="nm" href="https://www.tiktok.com/@${encodeURIComponent(c.h)}" target="_blank" rel="noopener">@${esc(c.h)}</a></b><div class="g">${money(c[K])}</div>${tpl(c,ki)?`<div class="tp">${tpl(c,ki)}</div>`:""}</div>`).join("")}</div>`).join("")}</div></div>`}
 function list(){
   const K=per,q=$("s").value.trim().toLowerCase().replace(/^@/,"");
   let L=R[K].filter(c=>lng==="all"||c.l===lng);
@@ -183,7 +183,7 @@ function check(){
   let nx="";
   if(c.r_m){const L=R.m,i=c.r_m-1;const lang=L.filter(x=>x.l===c.l),j=c.rl_m-1;
     nx=i===0?"You're #1 overall in the last 30 days. 🏆":`To move up one spot overall you need <b>${money(L[i-1].m-c.m+.01)}</b> more GMV.`;
-    if(c.r_m>5)nx+=` To reach the top 5 you need <b>${money(L[4].m-c.m+.01)}</b> more.`;else if(c.r_m>1)nx+=` You're in the top 5.`;
+    if(c.r_m>6)nx+=` To reach the top 6 you need <b>${money(L[5].m-c.m+.01)}</b> more.`;else if(c.r_m>1)nx+=` You're in the top 6.`;
     nx+=` You're in the top ${Math.max(1,Math.ceil(c.r_m/tot.m*100))}% of active creators.`}
   $("res").innerHTML=`<div class="me" style="--c:${l.c}"><h3>@${esc(c.h)}</h3><div class="mg">${card("m","Last 30 days")}${card("a","All time")}</div>${nx?`<div class="nx">${nx}</div>`:""}</div>`;
   $("s").value="";list()}

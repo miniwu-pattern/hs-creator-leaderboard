@@ -9,6 +9,7 @@ import collections
 import datetime as dt
 import json
 import os
+import re
 import sys
 import urllib.request
 
@@ -34,6 +35,10 @@ PRODUCT_CODES = {
     "1732457382613062655": "j",  # Shea Butter Bundle
     "1732129663279010815": "j",
 }
+CODE_NAMES = {"a": "2-in-1 Classic Clean Bundle", "b": "NFL Limited Edition", "c": "Glacier Mint",
+              "d": "Classic Clean 3-Pack", "e": "Clinical Strength Oil Control", "f": "Clinical Strength Shampoo",
+              "g": "Bare Soothing Hydration", "h": "Green Apple", "i": "So Fresh, So Cool Bundle",
+              "j": "Shea Butter Bundle"}
 MIN_CREATORS = 50     # safety: refuse to overwrite data if far fewer come back
 
 
@@ -140,6 +145,100 @@ def build_creators(rows_30, rows_all):
     return out
 
 
+# Title keywords -> one clean name, so look-alike listings of the same product are counted together.
+NAME_RULES = [
+    ("itchy scalp relief", "BARE Itchy Scalp Relief Serum"),
+    ("soothing hydration", "Bare Soothing Hydration"),
+    ("calming hydrating", "Bare Calming Hydrating Shampoo"),
+    ("advanced oil control", "Clinical Strength Oil Control"),
+    ("double coverage", "Double Coverage 2-in-1"),
+    ("cooling rush", "Hutch's Cooling Rush Limited Edition"),
+    ("scalp care plus", "Scalp Care Plus"),
+    ("dry scalp care", "Dry Scalp Care 3-Piece Bundle"),
+    ("scalp soothe", "Scalp Soothe 2-Piece Bundle"),
+]
+
+
+def product_name(pid, title):
+    n = CODE_NAMES.get(PRODUCT_CODES.get(pid))
+    if n:
+        return n
+    low = (title or "").lower().replace("\u2019", "'")
+    for key, name in NAME_RULES:
+        if key in low:
+            return name
+    t = re.sub(r"head\s*&\s*shoulders", "", title or "", flags=re.I).strip(" ,-")
+    t = re.split(r",| - | \| ", t)[0].strip()
+    if len(t) > 44:
+        t = t[:44].rsplit(" ", 1)[0] + "…"
+    return t or "Other product"
+
+
+def top_products(gmv_by_creator):
+    """{handle: {name: gmv}} -> {handle: [name, gmv]} of the best-selling product."""
+    out = {}
+    for h, d in gmv_by_creator.items():
+        if d:
+            n, g = max(d.items(), key=lambda kv: kv[1])
+            out[h] = [n, round(g, 2)]
+    return out
+
+
+def fetch_window_products(mcp, window):
+    """Last-30-day GMV per creator per product (videos ranked by GMV earned in the window)."""
+    seen, res_by, page = set(), {}, 1
+    while page <= 200:
+        res = mcp.call("search_videos", {"brandId": BRAND_ID, "page": page, "pageSize": 100, "scope": {
+            "kind": "commerceWindow", "dateRange": {"startDate": window[0], "endDate": window[1]}}})
+        stop = not res["items"]
+        for x in res["items"]:
+            perf = x["performance"]
+            g = ((perf.get("commerce") or perf).get("attributedGmv") or {}).get("amount") or 0
+            if g <= 0:
+                stop = True
+                continue
+            if x["videoId"] in seen:
+                continue
+            seen.add(x["videoId"])
+            pr = x.get("product") or {}
+            d = res_by.setdefault(x["creator"]["handle"].lower(), {})
+            nm = product_name(pr.get("id"), pr.get("title"))
+            d[nm] = d.get(nm, 0) + g
+        if stop or not res.get("pageInfo", {}).get("hasNextPage"):
+            break
+        page += 1
+    return res_by
+
+
+def fetch_video_totals(mcp, start):
+    """Per creator: videos posted and their views, for the last 30 days (posted on/after start) and all time."""
+    seen, tot, page, prod = set(), {}, 1, {}
+    while page <= 400:
+        res = mcp.call("search_videos", {"brandId": BRAND_ID, "page": page, "pageSize": 100,
+                                         "scope": {"kind": "lifetime"}})
+        for x in res["items"]:
+            if x["videoId"] in seen:
+                continue
+            seen.add(x["videoId"])
+            t = tot.setdefault(x["creator"]["handle"].lower(), [0, 0, 0, 0])   # n30, nAll, w30, wAll
+            views = (x.get("performance") or {}).get("views") or 0
+            g = ((x.get("performance") or {}).get("attributedGmv") or {}).get("amount") or 0
+            if g > 0:
+                pr = x.get("product") or {}
+                nm = product_name(pr.get("id"), pr.get("title"))
+                d = prod.setdefault(x["creator"]["handle"].lower(), {})
+                d[nm] = d.get(nm, 0) + g
+            t[1] += 1
+            t[3] += views
+            if (x.get("postedAt") or "")[:10] >= start:
+                t[0] += 1
+                t[2] += views
+        if not res.get("pageInfo", {}).get("hasNextPage") or not res["items"]:
+            break
+        page += 1
+    return tot, top_products(prod)
+
+
 def main():
     token = os.environ.get("EUKA_MCP_TOKEN", "").strip()
     if not token:
@@ -152,6 +251,22 @@ def main():
     creators = build_creators(fetch_members(mcp, window), fetch_members(mcp))
     if len(creators) < MIN_CREATORS:
         sys.exit("Only %d creators came back; keeping the existing data." % len(creators))
+    try:
+        tot, prod_all = fetch_video_totals(mcp, start.isoformat())
+        for c in creators:
+            t = tot.get(c["h"].lower(), [0, 0, 0, 0])
+            c["n"] = [t[0], t[1]]      # videos posted: last 30 days, all time
+            c["w"] = [t[2], t[3]]      # views on those videos
+    except Exception as e:             # keep the leaderboard updating even if this part fails
+        print("video totals skipped:", e)
+        prod_all = {}
+    try:
+        prod_30 = top_products(fetch_window_products(mcp, window))
+        for c in creators:
+            k = c["h"].lower()
+            c["p"] = [prod_30.get(k), prod_all.get(k)]   # best-selling product: last 30 days, all time
+    except Exception as e:
+        print("top products skipped:", e)
     data = {"asof": today.isoformat(), "from30": start.isoformat(), "brand": BRAND_NAME, "creators": creators}
     with open(os.path.join(ROOT, "data.json"), "w") as f:
         json.dump(data, f, separators=(",", ":"), ensure_ascii=False)

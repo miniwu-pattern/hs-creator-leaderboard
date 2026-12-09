@@ -39,6 +39,22 @@ TOP_PER_PRODUCT = 8   # extra videos kept per product
 MIN_CREATORS = 50     # safety: refuse to overwrite data if far fewer come back
 
 
+def parse_sse(raw):
+    """Return the JSON-RPC response (the message that has an id) from an event stream."""
+    last = None
+    for block in raw.replace("\r\n", "\n").split("\n\n"):
+        data = "\n".join(l[5:].lstrip(" ") for l in block.split("\n") if l.startswith("data:"))
+        if not data.strip():
+            continue
+        try:
+            msg = json.loads(data)
+        except ValueError:
+            continue
+        if isinstance(msg, dict) and "id" in msg and ("result" in msg or "error" in msg):
+            last = msg
+    return last
+
+
 class Mcp:
     def __init__(self, token):
         self.token, self.sid, self.n = token, None, 0
@@ -64,10 +80,8 @@ class Mcp:
             ctype = r.headers.get("Content-Type", "")
         if not raw.strip():
             return None
-        if "text/event-stream" in ctype:
-            msgs = [json.loads(l[5:]) for l in raw.splitlines() if l.startswith("data:") and l[5:].strip()]
-            msgs = [m for m in msgs if "id" in m]
-            return msgs[-1] if msgs else None
+        if "text/event-stream" in ctype or raw.lstrip().startswith(("event:", "data:", ":")):
+            return parse_sse(raw)
         return json.loads(raw)
 
     def call(self, tool, args):

@@ -1,0 +1,132 @@
+{
+ "year": 2027,
+ "months": [
+  {
+   "m": "2027-01",
+   "name": "January",
+   "theme": "New Year New Me",
+   "prize": "$10K",
+   "status": "soon",
+   "dates": "Jan 1 – Jan 31, 2027",
+   "blurb": "",
+   "example": true,
+   "tiers": [
+    {
+     "slots": 8,
+     "prize": 500,
+     "gmv": 1000
+    },
+    {
+     "slots": 2,
+     "prize": 1500,
+     "gmv": 3000
+    },
+    {
+     "slots": 1,
+     "prize": 3000,
+     "gmv": 5000
+    }
+   ],
+   "focus": "Glacier Mint"
+  },
+  {
+   "m": "2027-02",
+   "name": "February",
+   "theme": "Valentine's",
+   "prize": "",
+   "status": "soon",
+   "dates": "Feb 1 – Feb 28, 2027",
+   "blurb": ""
+  },
+  {
+   "m": "2027-03",
+   "name": "March",
+   "theme": "",
+   "prize": "",
+   "status": "soon",
+   "dates": "Mar 1 – Mar 31, 2027",
+   "blurb": ""
+  },
+  {
+   "m": "2027-04",
+   "name": "April",
+   "theme": "",
+   "prize": "",
+   "status": "soon",
+   "dates": "Apr 1 – Apr 30, 2027",
+   "blurb": ""
+  },
+  {
+   "m": "2027-05",
+   "name": "May",
+   "theme": "",
+   "prize": "",
+   "status": "soon",
+   "dates": "May 1 – May 31, 2027",
+   "blurb": ""
+  },
+  {
+   "m": "2027-06",
+   "name": "June",
+   "theme": "",
+   "prize": "",
+   "status": "soon",
+   "dates": "Jun 1 – Jun 30, 2027",
+   "blurb": ""
+  },
+  {
+   "m": "2027-07",
+   "name": "July",
+   "theme": "",
+   "prize": "",
+   "status": "soon",
+   "dates": "Jul 1 – Jul 31, 2027",
+   "blurb": ""
+  },
+  {
+   "m": "2027-08",
+   "name": "August",
+   "theme": "",
+   "prize": "",
+   "status": "soon",
+   "dates": "Aug 1 – Aug 31, 2027",
+   "blurb": ""
+  },
+  {
+   "m": "2027-09",
+   "name": "September",
+   "theme": "",
+   "prize": "",
+   "status": "soon",
+   "dates": "Sep 1 – Sep 30, 2027",
+   "blurb": ""
+  },
+  {
+   "m": "2027-10",
+   "name": "October",
+   "theme": "",
+   "prize": "",
+   "status": "soon",
+   "dates": "Oct 1 – Oct 31, 2027",
+   "blurb": ""
+  },
+  {
+   "m": "2027-11",
+   "name": "November",
+   "theme": "",
+   "prize": "",
+   "status": "soon",
+   "dates": "Nov 1 – Nov 30, 2027",
+   "blurb": ""
+  },
+  {
+   "m": "2027-12",
+   "name": "December",
+   "theme": "",
+   "prize": "",
+   "status": "soon",
+   "dates": "Dec 1 – Dec 31, 2027",
+   "blurb": ""
+  }
+ ]
+}

@@ -7,6 +7,7 @@ Standard library only.
 """
 import collections
 import datetime as dt
+import hashlib
 import json
 import os
 import re
@@ -39,6 +40,7 @@ CODE_NAMES = {"a": "2-in-1 Classic Clean Bundle", "b": "NFL Limited Edition", "c
               "d": "Classic Clean 3-Pack", "e": "Clinical Strength Oil Control", "f": "Clinical Strength Shampoo",
               "g": "Bare Soothing Hydration", "h": "Green Apple", "i": "So Fresh, So Cool Bundle",
               "j": "Shea Butter Bundle"}
+TOP_N = 20           # creators shown by name on the public page
 MIN_CREATORS = 50     # safety: refuse to overwrite data if far fewer come back
 
 
@@ -128,20 +130,20 @@ def lang(code):
     return code if code in ("en", "es") else "other"
 
 
-def build_creators(rows_30, rows_all):
+def build_creators(rows_30, rows_all, rows_mtd=()):
     by = {}
-    for key, rows in (("m", rows_30), ("a", rows_all)):
+    for key, rows in (("m", rows_30), ("a", rows_all), ("t", rows_mtd)):
         for r in rows:
             t = r.get("tiktokMetrics") or {}
             h = (t.get("handle") or "").strip().lstrip("@")
             if not h:
                 continue
-            c = by.setdefault(h.lower(), {"h": h, "l": lang(t.get("language")), "a": 0, "m": 0})
+            c = by.setdefault(h.lower(), {"h": h, "l": lang(t.get("language")), "a": 0, "m": 0, "t": 0})
             c[key] = round(float(t.get("totalGmv") or 0), 2)
             if t.get("language"):
                 c["l"] = lang(t["language"])
-    out = [c for c in by.values() if c["a"] > 0 or c["m"] > 0]
-    out.sort(key=lambda c: -max(c["a"], c["m"]))
+    out = [c for c in by.values() if c["a"] > 0 or c["m"] > 0 or c["t"] > 0]
+    out.sort(key=lambda c: -max(c["a"], c["m"], c["t"]))
     return out
 
 
@@ -210,8 +212,8 @@ def fetch_window_products(mcp, window):
     return res_by
 
 
-def fetch_video_totals(mcp, start):
-    """Per creator: videos posted and their views, for the last 30 days (posted on/after start) and all time."""
+def fetch_video_totals(mcp, start, month_start):
+    """Per creator: videos posted and their views: last 30 days (posted on/after start), all time, and this month."""
     seen, tot, page, prod = set(), {}, 1, {}
     while page <= 400:
         res = mcp.call("search_videos", {"brandId": BRAND_ID, "page": page, "pageSize": 100,
@@ -220,7 +222,7 @@ def fetch_video_totals(mcp, start):
             if x["videoId"] in seen:
                 continue
             seen.add(x["videoId"])
-            t = tot.setdefault(x["creator"]["handle"].lower(), [0, 0, 0, 0])   # n30, nAll, w30, wAll
+            t = tot.setdefault(x["creator"]["handle"].lower(), [0, 0, 0, 0, 0, 0])   # n30, nAll, w30, wAll, nMtd, wMtd
             views = (x.get("performance") or {}).get("views") or 0
             g = ((x.get("performance") or {}).get("attributedGmv") or {}).get("amount") or 0
             if g > 0:
@@ -230,13 +232,63 @@ def fetch_video_totals(mcp, start):
                 d[nm] = d.get(nm, 0) + g
             t[1] += 1
             t[3] += views
-            if (x.get("postedAt") or "")[:10] >= start:
+            posted = (x.get("postedAt") or "")[:10]
+            if posted >= start:
                 t[0] += 1
                 t[2] += views
+            if posted >= month_start:
+                t[4] += 1
+                t[5] += views
         if not res.get("pageInfo", {}).get("hasNextPage") or not res["items"]:
             break
         page += 1
     return tot, top_products(prod)
+
+
+def handle_hash(handle):
+    """Public lookup key. The page hashes what a creator types and looks it up; no handle list is published."""
+    return hashlib.sha256(("hs:" + handle.strip().lstrip("@").lower()).encode()).hexdigest()[:16]
+
+
+def count_affiliates(mcp):
+    """Everyone in the CRM matched to a TikTok creator in the H&S store (showcase, samples, posted, sold...)."""
+    out = mcp.call("count_members", {"brandId": BRAND_ID, "filters": {"tiktok": {"storeId": STORE_ID, "matchedOnly": True}}})
+    return int(out["count"])
+
+
+def build_public(creators, today, start, month_start, affiliates=None):
+    """What goes on the public site: the top creators by name, plus one hashed entry per creator
+    holding only that creator's own numbers. Brand totals, language labels and the full list are not published."""
+    for c in creators:
+        c["a"] = max(c["a"], c["m"], c["t"])
+    score = {"m": 0, "a": 1, "t": 2}               # period -> index into c["n"], c["w"], c["p"]
+    ranked = {}
+    for k in ("m", "a", "t"):
+        ranked[k] = sorted((c for c in creators if c[k] > 0), key=lambda c: (-c[k], c["h"].lower()))
+    rank = {k: {c["h"]: i + 1 for i, c in enumerate(ranked[k])} for k in ranked}
+
+    def own(c, k):
+        i = score[k]
+        return {"n": (c.get("n") or [0, 0, 0])[i], "w": (c.get("w") or [0, 0, 0])[i], "p": (c.get("p") or [None, None, None])[i]}
+
+    top = {}
+    for k in ("m", "a", "t"):
+        top[k] = [dict(h=c["h"], v=c[k], **own(c, k)) for c in ranked[k][:TOP_N]]
+    lk = {}
+    for c in creators:
+        e = {}
+        for k in ("m", "a", "t"):
+            r = rank[k].get(c["h"])
+            if not r:
+                continue
+            prev = ranked[k][r - 2] if r > 1 else None
+            e[k] = dict(v=c[k], r=r, g=(round(prev[k] - c[k] + 0.01, 2) if prev else 0), **own(c, k))
+        if e:
+            lk[handle_hash(c["h"])] = e
+    stats = {"sales_30": len(ranked["m"]), "sales_all": len(ranked["a"]), "sales_mtd": len(ranked["t"])}
+    if affiliates:
+        stats["affiliates"] = affiliates
+    return {"stats": stats, "asof": today.isoformat(), "from30": start.isoformat(), "mtd_from": month_start.isoformat(), "brand": BRAND_NAME, "top": top, "lk": lk}
 
 
 def main():
@@ -246,28 +298,36 @@ def main():
     today = dt.datetime.now(dt.timezone.utc).date()
     start = today - dt.timedelta(days=29)          # rolling 30 days, today included
     window = (start.isoformat(), today.isoformat())
+    month_start = today.replace(day=1)             # month to date (calendar month, UTC)
+    window_mtd = (month_start.isoformat(), today.isoformat())
     mcp = Mcp(token)
 
-    creators = build_creators(fetch_members(mcp, window), fetch_members(mcp))
+    creators = build_creators(fetch_members(mcp, window), fetch_members(mcp), fetch_members(mcp, window_mtd))
     if len(creators) < MIN_CREATORS:
         sys.exit("Only %d creators came back; keeping the existing data." % len(creators))
     try:
-        tot, prod_all = fetch_video_totals(mcp, start.isoformat())
+        tot, prod_all = fetch_video_totals(mcp, start.isoformat(), month_start.isoformat())
         for c in creators:
-            t = tot.get(c["h"].lower(), [0, 0, 0, 0])
-            c["n"] = [t[0], t[1]]      # videos posted: last 30 days, all time
-            c["w"] = [t[2], t[3]]      # views on those videos
+            t = tot.get(c["h"].lower(), [0, 0, 0, 0, 0, 0])
+            c["n"] = [t[0], t[1], t[4]]      # videos posted: last 30 days, all time, month to date
+            c["w"] = [t[2], t[3], t[5]]      # views on those videos
     except Exception as e:             # keep the leaderboard updating even if this part fails
         print("video totals skipped:", e)
         prod_all = {}
     try:
         prod_30 = top_products(fetch_window_products(mcp, window))
+        prod_mtd = top_products(fetch_window_products(mcp, window_mtd))
         for c in creators:
             k = c["h"].lower()
-            c["p"] = [prod_30.get(k), prod_all.get(k)]   # best-selling product: last 30 days, all time
+            c["p"] = [prod_30.get(k), prod_all.get(k), prod_mtd.get(k)]   # best-selling product: 30 days, all time, month to date
     except Exception as e:
         print("top products skipped:", e)
-    data = {"asof": today.isoformat(), "from30": start.isoformat(), "brand": BRAND_NAME, "creators": creators}
+    try:
+        affiliates = count_affiliates(mcp)
+    except Exception as e:
+        print("affiliate count skipped:", e)
+        affiliates = None
+    data = build_public(creators, today, start, month_start, affiliates)
     with open(os.path.join(ROOT, "data.json"), "w") as f:
         json.dump(data, f, separators=(",", ":"), ensure_ascii=False)
     print("OK: %d creators (videos.json is hand-picked and not touched)" % len(creators))

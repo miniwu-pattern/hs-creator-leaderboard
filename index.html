@@ -22,6 +22,8 @@ h1,h2,h3{font-family:Poppins,Inter,sans-serif;letter-spacing:-.025em;text-wrap:b
 @media(max-width:600px){.hero{padding:30px 18px 22px}}
 .hero:before,.hero:after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.1);pointer-events:none}.hero:before{width:14px;height:14px;right:12%;top:30%;box-shadow:-60px 50px 0 4px rgba(255,255,255,.14),40px 90px 0 -2px rgba(255,255,255,.18),-140px -10px 0 -3px rgba(255,255,255,.14),70px -20px 0 -4px rgba(255,255,255,.2)}.hero:after{width:9px;height:9px;right:26%;top:62%;box-shadow:90px -40px 0 0 rgba(255,255,255,.16),-50px 30px 0 2px rgba(255,255,255,.12)}
 .hero>*{position:relative;z-index:1}
+.hbk{display:inline-block;margin-top:18px;padding:9px 16px;border:2px solid rgba(255,255,255,.85);color:#fff;font-weight:700;font-size:.84rem;text-decoration:none;background:rgba(255,255,255,.1)}.hbk:hover{background:#fff;color:#052a78}@media(min-width:1100px){.hero .lr{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px 40px;margin-top:16px}.hero .lr .hbk{white-space:nowrap}.hero .lr .live{margin-top:0;flex-shrink:0}.hbk{margin-top:0}}
+
 .kick{font-weight:800;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accentt)}.hero .kick{color:#bfe0ff}
 .hero h1{font-weight:800;font-size:clamp(2.1rem,6vw,3.6rem);line-height:1.04;margin:12px 0}.lead{color:var(--mu);max-width:600px}.hero .lead{color:#e2eeff}
 .live{display:inline-flex;gap:9px;align-items:center;margin-top:16px;font-size:.78rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase}.live i{width:10px;height:10px;border-radius:50%;background:#5fe07a}.live span{color:var(--mu);font-weight:600;text-transform:none;letter-spacing:0}.hero .live span{color:#d4e5ff}
@@ -79,11 +81,12 @@ section{padding-top:44px;scroll-margin-top:10px}
 .soonbox{border:1px dashed var(--accent);padding:14px 16px;margin-top:10px;background:var(--bg)}.soonbox b{display:block;margin-bottom:2px}.soonbox span{color:var(--mu);font-size:.9rem}
 .back{color:#fff;font-weight:700;text-decoration:none;font-size:.8rem}
 .notin{margin-top:14px;padding:14px 16px;background:var(--surface);border:1px dashed var(--accent);font-size:.92rem}.notin a{color:var(--accentt);font-weight:700}
-.rs .tp2{flex-basis:100%}.rs .tp2 b{color:var(--ink,#0a2352)}.rs .gp{color:var(--accentt,#0b5ed7);font-weight:600}.rs b{color:var(--ink,#0a2352);font-family:Poppins,sans-serif}
+.rs .tp2{flex-basis:100%}@media(min-width:760px){.rs .tp2{flex-basis:auto}.rs{gap:6px 22px}}.rs .tp2 b{color:var(--ink,#0a2352)}.rs .gp{color:var(--accentt,#0b5ed7);font-weight:600}.rs b{color:var(--ink,#0a2352);font-family:Poppins,sans-serif}
 .bv{grid-column:2/4;height:7px;background:var(--sunk)}.bv i{display:block;height:100%;background:var(--accent)}
 a.nm{color:inherit;text-decoration:none;font-weight:700}a.nm:hover{color:var(--accentt);text-decoration:underline}
 .logos{display:flex;align-items:center;gap:10px}.top .logos{margin-left:0;text-align:left;gap:14px}.logos img{height:34px;width:auto;max-width:150px;object-fit:contain;display:block}
 .hero .logos{margin:0 0 18px}.hero .logos img{height:44px;max-width:170px}
+.lm{display:block;width:100%;font:inherit;font-weight:700;font-size:.92rem;border:2px dashed var(--accent);background:#f4f9ff;color:var(--accentt);padding:13px;cursor:pointer;margin-top:6px;border-radius:0}.lm:hover{background:var(--sunk)}
 .more{width:100%;font:inherit;font-weight:700;border:2px dashed var(--ink);background:transparent;color:var(--ink);padding:12px;cursor:pointer;margin-top:6px;border-radius:0}
 .fine{font-size:.78rem;color:var(--mu);margin-top:12px}
 .notes{background:var(--surface);border:1px solid var(--line);padding:18px 22px;margin-top:16px}.notes li{margin:6px 0 6px 18px;font-size:.88rem}
@@ -121,7 +124,7 @@ footer{margin-top:56px;background:linear-gradient(135deg,#041a49,#0a4bc2);color:
   <div class="kick">Affiliate creators</div>
   <h1>Who's winning on Head &amp; Shoulders?</h1>
   <p class="lead">Top creators by TikTok Shop affiliate GMV. Type your TikTok handle to see your own numbers and rank.</p>
-  <div class="live"><i></i>Data through <span id="asof"></span></div>
+  <div class="lr"><div class="live"><i></i>Data through <span id="asof"></span></div><a class="hbk" href="challenges.html">Go to challenge page →</a></div>
   <div class="stats" id="stats"></div>
   <div class="hv"><h4>Great video examples</h4><div class="hvs" id="hvs"></div></div>
  </div>
@@ -134,7 +137,7 @@ footer{margin-top:56px;background:linear-gradient(135deg,#041a49,#0a4bc2);color:
  <section id="challenge"><div class="sh"><span class="eb">Monthly challenge</span><h2>Check where you stand on the challenge</h2><p>A new Head &amp; Shoulders creator challenge is planned for every month of 2027. Standings use month-to-date GMV.</p></div>
   <div class="cgrid">
    <div class="cmain" id="chnow"></div>
-   <div class="ccal"><small class="eb">2027 calendar</small><p class="fine" style="margin:2px 0 10px">Hover or tap a month to see its theme.</p><div class="cmo" id="cmo"></div><div class="cpop" id="cpop"></div></div>
+   <div class="ccal"><small class="eb">2027 calendar</small><p class="fine" style="margin:2px 0 10px">Hover to preview a month, click to pin it.</p><div class="cmo" id="cmo"></div><div class="cpop" id="cpop"></div></div>
   </div>
   <div class="chmore"><a class="btn" href="challenges.html">See the full challenge calendar →</a></div></section>
 
@@ -142,8 +145,8 @@ footer{margin-top:56px;background:linear-gradient(135deg,#041a49,#0a4bc2);color:
   <div class="ctl"><div class="seg" id="per"><button data-p="m" class="on">Last 30 days</button><button data-p="t">Month to date</button><button data-p="a">All time</button></div></div>
   <p class="fine" id="pnote"></p>
   <div id="list"></div>
-  <div class="chmore" id="morewrap"><button class="btn" type="button" id="more">Load more</button></div>
-  <div class="notin"><b>Not in the top 20?</b> Type your TikTok handle in <a href="#check" id="gocheck">Where do I stand?</a> to see your own rank, GMV, videos and views.</div></section>
+  <div id="morewrap"><button class="lm" type="button" id="more">Load more</button></div>
+  <div class="notin" id="notin"><b>Not in the top 20?</b> Type your TikTok handle in <a href="#check" id="gocheck">Where do I stand?</a> to see your own rank, GMV, videos and views.</div></section>
 
  <section id="videos"><div class="sh"><span class="eb">Video examples</span><h2>Great videos to learn from</h2><p>Head &amp; Shoulders videos that sold without leaning on a price or deal pitch, shown for English-speaking and Spanish-speaking creators. Watch them for ideas on hooks, pacing and how to show the product.</p></div>
   <div class="ctl"><div class="seg" id="vper"><button data-p="m" class="on">High GMV</button><button data-p="a">High views</button></div></div>
@@ -191,7 +194,7 @@ const tpl=p=>p?`Top product: <b>${esc(p[0])}</b> · ${money(p[1])}`:"";
 let shown=10;
 function list(){
   const K=per,L=TOP[K],mx=(L[0]||{}).v||1,me=window._me;
-  $("morewrap").style.display=L.length>shown?"":"none";
+  $("morewrap").style.display=L.length>shown?"":"none";$("notin").style.display=L.length>shown?"none":"";
   $("list").innerHTML=L.slice(0,shown).map((c,i)=>{const prev=L[i-1];
     return`<div class="row ${i<3?"t3":""} ${me&&me===c.h.toLowerCase()?"hl":""}"><div class="rk">${i+1}</div><div><a class="nm" href="https://www.tiktok.com/@${encodeURIComponent(c.h)}" target="_blank" rel="noopener">@${esc(c.h)}</a></div><div class="gm">${money(c.v)}<small>${PL[K]}</small></div><div class="rs"><span><b>${c.n.toLocaleString()}</b> videos posted</span><span><b>${kf(c.w)}</b> total views</span>${tpl(c.p)?`<span class="tp2">${tpl(c.p)}</span>`:""}${prev?`<span class="gp"><b>${money(Math.ceil(prev.v-c.v+.01))}</b> more GMV to move up a rank</span>`:`<span class="gp">🏆 #1 right now</span>`}</div><div class="bv"><i style="width:${Math.max(1.5,c.v/mx*100)}%"></i></div></div>`}).join("")}
 function sha256(str){const K=[],H=[];let i,j,p=0;const isP=n=>{for(let f=2;f*f<=n;f++)if(n%f===0)return false;return true};
@@ -234,7 +237,7 @@ const MD=["var(--gold)","var(--silver)","var(--bronze)"];
 const st=m=>m.status==="ended"||(m.m<ym&&m.status!=="live")?"ended":m.status==="live"?"live":"soon";
 const pl2=m=>{const k=st(m);return`<span class="pill ${k}">${k==="live"?"Live now":k==="ended"?"Ended":"Coming soon"}</span>`};
 let sel=null;
-function pop(m){sel=m.m;[...$("cmo").children].forEach(x=>x.classList.toggle("on",x.dataset.m===m.m));
+function pop(m){[...$("cmo").children].forEach(x=>x.classList.toggle("on",x.dataset.m===m.m));
   $("cpop").innerHTML=`<small>${esc(m.name)} ${CH.year}</small><b>${cm(m)}</b><p>${cp(m)}${m.dates?" · "+esc(m.dates):""}</p>${pl2(m)} <a href="challenges.html#${m.m}" style="font-weight:700;font-size:.85rem;margin-left:6px">Details →</a>`}
 const BSL=n=>{n=String(n||"").toLowerCase();return/glacier/.test(n)?"glacier":/green apple|apple/.test(n)?"apple":/nfl|hutch|double coverage/.test(n)?"nfl":/clinical/.test(n)?"clinical":/scalp/.test(n)?"scalp":/so fresh/.test(n)?"sofresh":""};
 const flink=n=>{const k=BSL(n);return k?`<a href="brief.html#${k}" style="color:inherit;text-decoration:underline">${esc(n)} →</a>`:esc(n)};
@@ -246,16 +249,19 @@ function teaser(){
   const ts=ft&&ft.tiers?ft.tiers.slice().sort((a,b)=>a.gmv-b.gmv):[];
   const pzOf=v=>{let p=null;ts.forEach(t=>{if(v>=t.gmv)p=t.prize});return p};
   const total=ts.length?ts.reduce((a,t)=>a+t.slots*t.prize,0):0;
-  const SAMPLE=[["example_creator_1",5200],["example_creator_2",3400],["example_creator_3",3100]].map(x=>({h:x[0],v:x[1]}));
+  const SAMPLE=[["Creator 1",5200],["Creator 2",3400],["Creator 3",3100]].map(x=>({h:x[0],v:x[1]}));
   const top=live?TOP.t.slice(0,3):isEx?SAMPLE:[];
-  const cards=[0,1,2].map(i=>{const c=top[i],p=c?pzOf(c.v):null;return`<div class="c3c" style="--m:${MD[i]}"><span class="md2">#${i+1}</span><span class="hd">${c?"@"+esc(c.h):"@xxxxx"}</span><div class="ln">GMV <b>${c?money(c.v):"$XXXXX"}</b></div><div class="ln">Prize won <b>${c?(p?money(p):"–"):X}</b></div></div>`}).join("");
+  const cards=[0,1,2].map(i=>{const c=top[i],p=c?pzOf(c.v):null;return`<div class="c3c" style="--m:${MD[i]}"><span class="md2">#${i+1}</span><span class="hd">${c?(live?"@":"")+esc(c.h):"@xxxxx"}</span><div class="ln">GMV <b>${c?money(c.v):"$XXXXX"}</b></div><div class="ln">Prize won <b>${c?(p?money(p):"–"):X}</b></div></div>`}).join("");
   const title=ft?`${esc(ft.name)} challenge${ft.theme?" · "+esc(ft.theme):""}`:"Monthly challenge";
   $("chnow").innerHTML=`<small class="eb">${live?"This month":"Coming up"}</small><h3>${title} ${live?pl2(ft):isEx?'<span class="pill">Draft</span>':'<span class="pill">Details coming soon</span>'}</h3><div class="cfacts"><div class="cf"><small>Total prize</small><b>${total?money(total):ft&&ft.prize?esc(ft.prize):X}</b></div><div class="cf"><small>Focus product</small><b>${ft&&ft.focus?flink(ft.focus):F}</b></div></div><div class="c3h">${live?"This month's top 3":"Top 3 (draft)"}</div><div class="c3">${cards}</div>`;
   $("cmo").innerHTML=CH.months.map(m=>`<button type="button" data-m="${m.m}" class="${st(m)==="ended"?"end":""} ${st(m)==="live"?"lv":""}">${esc(m.name.slice(0,3))}</button>`).join("");
-  const f=CH.months.find(m=>m.m===sel)||CH.months.find(m=>st(m)!=="ended")||CH.months[0];pop(f)}
+  pop(CH.months.find(m=>m.m===sel)||CH.months.find(m=>st(m)!=="ended")||CH.months[0])}
 $("cmo").addEventListener("mouseover",e=>{const b=e.target.closest("button");if(b)pop(CH.months.find(m=>m.m===b.dataset.m))});
-$("cmo").addEventListener("click",e=>{const b=e.target.closest("button");if(b)pop(CH.months.find(m=>m.m===b.dataset.m))});
+const home=()=>CH.months.find(m=>m.m===sel)||CH.months.find(m=>st(m)!=="ended")||CH.months[0];
+$("cmo").addEventListener("click",e=>{const b=e.target.closest("button");if(b){sel=b.dataset.m;pop(CH.months.find(m=>m.m===sel))}});
+$("cmo").addEventListener("mouseleave",()=>pop(home()));
 $("cmo").addEventListener("focusin",e=>{const b=e.target.closest("button");if(b)pop(CH.months.find(m=>m.m===b.dataset.m))});
+$("cmo").addEventListener("focusout",()=>pop(home()));
 teaser();
 fetch("challenges.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.months){CH=j;teaser()}}).catch(()=>{});
 const VD=JSON.parse($("vdata").textContent),PN={a:"2-in-1 Classic Clean Bundle",b:"NFL Limited Edition",c:"Glacier Mint",d:"Classic Clean 3-Pack",e:"Clinical Strength Oil Control",f:"Clinical Strength Shampoo",g:"Bare Soothing Hydration",h:"Green Apple",i:"So Fresh, So Cool Bundle",j:"Shea Butter Bundle"};

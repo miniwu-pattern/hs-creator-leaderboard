@@ -186,6 +186,16 @@ def top_products(gmv_by_creator):
     return out
 
 
+def all_products(gmv_by_creator, limit=8):
+    """{handle: {name: gmv}} -> {handle: [[name, gmv], ...]} sorted by GMV, best first."""
+    out = {}
+    for h, d in gmv_by_creator.items():
+        rows = sorted(((n, round(g, 2)) for n, g in d.items() if g > 0), key=lambda r: -r[1])[:limit]
+        if rows:
+            out[h] = [list(r) for r in rows]
+    return out
+
+
 def fetch_window_products(mcp, window):
     """Last-30-day GMV per creator per product (videos ranked by GMV earned in the window)."""
     seen, res_by, page = set(), {}, 1
@@ -242,7 +252,7 @@ def fetch_video_totals(mcp, start, month_start):
         if not res.get("pageInfo", {}).get("hasNextPage") or not res["items"]:
             break
         page += 1
-    return tot, top_products(prod)
+    return tot, prod
 
 
 def handle_hash(handle):
@@ -273,7 +283,13 @@ def build_public(creators, today, start, month_start, affiliates=None):
 
     top = {}
     for k in ("m", "a", "t"):
-        top[k] = [dict(h=c["h"], v=c[k], **own(c, k)) for c in ranked[k][:TOP_N]]
+        top[k] = []
+        for c in ranked[k][:TOP_N]:
+            row = dict(h=c["h"], v=c[k], **own(c, k))
+            ps = (c.get("ps") or [None, None, None])[score[k]]
+            if ps:
+                row["ps"] = ps                      # per-product GMV is published for the named top 20 only
+            top[k].append(row)
     lk = {}
     for c in creators:
         e = {}
@@ -306,20 +322,23 @@ def main():
     if len(creators) < MIN_CREATORS:
         sys.exit("Only %d creators came back; keeping the existing data." % len(creators))
     try:
-        tot, prod_all = fetch_video_totals(mcp, start.isoformat(), month_start.isoformat())
+        tot, prod_all_raw = fetch_video_totals(mcp, start.isoformat(), month_start.isoformat())
         for c in creators:
             t = tot.get(c["h"].lower(), [0, 0, 0, 0, 0, 0])
             c["n"] = [t[0], t[1], t[4]]      # videos posted: last 30 days, all time, month to date
             c["w"] = [t[2], t[3], t[5]]      # views on those videos
     except Exception as e:             # keep the leaderboard updating even if this part fails
         print("video totals skipped:", e)
-        prod_all = {}
+        prod_all_raw = {}
     try:
-        prod_30 = top_products(fetch_window_products(mcp, window))
-        prod_mtd = top_products(fetch_window_products(mcp, window_mtd))
+        raw_30 = fetch_window_products(mcp, window)
+        raw_mtd = fetch_window_products(mcp, window_mtd)
+        prod_30, prod_all, prod_mtd = top_products(raw_30), top_products(prod_all_raw), top_products(raw_mtd)
+        ps_30, ps_all, ps_mtd = all_products(raw_30), all_products(prod_all_raw), all_products(raw_mtd)
         for c in creators:
             k = c["h"].lower()
             c["p"] = [prod_30.get(k), prod_all.get(k), prod_mtd.get(k)]   # best-selling product: 30 days, all time, month to date
+            c["ps"] = [ps_30.get(k), ps_all.get(k), ps_mtd.get(k)]        # GMV per product, best first (shown for the top 20 only)
     except Exception as e:
         print("top products skipped:", e)
     try:
